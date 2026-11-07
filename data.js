@@ -72,7 +72,7 @@ const perks = [
     name: "Barricade",
     icons: {},
     description: "Makes locked doors more resistant to destruction.",
-    percentages: { common: "30%", rare: "40%", super_rare: "", epic: "60%", legendary: "" },
+    percentages: { common: "30%", rare: "40%", super_rare: "50%", epic: "60%", legendary: "" },
   },
   {
     name: "Breakfall",
@@ -108,7 +108,7 @@ const perks = [
     name: "Contender",
     icons: {},
     description: "Increases melee damage.",
-    percentages: { common: "5%", rare: "", super_rare: "10%", epic: "15%", legendary: "20%" },
+    percentages: { common: "5%", rare: "7.5%", super_rare: "10%", epic: "15%", legendary: "20%" },
   },
   {
     name: "Convincing Plea",
@@ -120,7 +120,7 @@ const perks = [
     name: "Dead Shot",
     icons: {},
     description: "Increases critical damage with ranged weapons.",
-    percentages: { common: "15%", rare: "20%", super_rare: "", epic: "", legendary: "40%" },
+    percentages: { common: "15%", rare: "20%", super_rare: "", epic: "30%", legendary: "40%" },
   },
   {
     name: "Deaden",
@@ -180,7 +180,7 @@ const perks = [
     name: "Grave Footing",
     icons: {},
     description: "Reduces the chance of tripping while exhausted or terrified.",
-    percentages: { common: "20%", rare: "", super_rare: "", epic: "", legendary: "90%" },
+    percentages: { common: "20%", rare: "35%", super_rare: "60%", epic: "", legendary: "90%" },
   },
   {
     name: "Guardian Shadow",
@@ -228,7 +228,7 @@ const perks = [
     name: "Panic Drive",
     icons: {},
     description: "Reduces damage taken by cars while driving them.",
-    percentages: { common: "25%", rare: "", super_rare: "50%", epic: "60%", legendary: "" },
+    percentages: { common: "25%", rare: "", super_rare: "50%", epic: "60%", legendary: "65%" },
   },
   {
     name: "Pied Piper",
@@ -276,25 +276,25 @@ const perks = [
     name: "Silver Tongue",
     icons: {},
     description: "Gives you more time to achieve a perfect result during conversation minigames.",
-    percentages: { common: "15%", rare: "", super_rare: "25%", epic: "30%", legendary: "" },
+    percentages: { common: "15%", rare: "20%", super_rare: "25%", epic: "30%", legendary: "" },
   },
   {
     name: "Sixth Sense",
     icons: {},
     description: "Allows you to hear Michael breathing during Shape Jump from a greater distance.",
-    percentages: { common: "2m", rare: "3.5m", super_rare: "5m", epic: "", legendary: "10m" },
+    percentages: { common: "2m", rare: "3.5m", super_rare: "5m", epic: "7m", legendary: "10m" },
   },
   {
     name: "Slippery",
     icons: {},
     description: "Reduces the difficulty of the struggle minigame when Michael grabs you.",
-    percentages: { common: "15%", rare: "17%", super_rare: "", epic: "22%", legendary: "25%" },
+    percentages: { common: "15%", rare: "17%", super_rare: "20%", epic: "22%", legendary: "25%" },
   },
   {
     name: "Smooth Talker",
     icons: {},
     description: "Increases the perfect zone of the dispatch call skill check.",
-    percentages: { common: "10%", rare: "15%", super_rare: "", epic: "30%", legendary: "50%" },
+    percentages: { common: "10%", rare: "15%", super_rare: "20%", epic: "30%", legendary: "50%" },
   },
   {
     name: "Solid Foundation",
@@ -354,7 +354,7 @@ const perks = [
     name: "Wired",
     icons: {},
     description: "Each Pop you consume permanently reduces incoming Fear for the rest of the match.",
-    percentages: { common: "10%", rare: "", super_rare: "15%", epic: "", legendary: "20%" },
+    percentages: { common: "", rare: "10%", super_rare: "15%", epic: "", legendary: "20%" },
   },
   {
     name: "Witness State",
