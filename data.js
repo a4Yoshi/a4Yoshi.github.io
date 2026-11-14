@@ -84,7 +84,7 @@ const perks = [
     name: "Brimstone Fuse",
     icons: {},
     description: "Makes Firecrackers disorient Michael for a longer duration.",
-    percentages: { common: "", rare: "20%", super_rare: "35%", epic: "50%", legendary: "" },
+    percentages: { common: "15%", rare: "20%", super_rare: "35%", epic: "50%", legendary: "" },
   },
   {
     name: "Brutal Cleave",
@@ -132,7 +132,7 @@ const perks = [
     name: "Dying Breath",
     icons: {},
     description: "Increases your chance of escaping Michael's grabs while at low health.",
-    percentages: { common: "15%", rare: "20%", super_rare: "", epic: "30%", legendary: "" },
+    percentages: { common: "15%", rare: "20%", super_rare: "", epic: "30%", legendary: "40%" },
   },
   {
     name: "Elusory",
@@ -150,7 +150,7 @@ const perks = [
     name: "Fade to Black",
     icons: {},
     description: "Causes Stalk tiers to degrade faster while hiding in a hiding spot.",
-    percentages: { common: "15%", rare: "", super_rare: "30%", epic: "45%", legendary: "60%" },
+    percentages: { common: "15%", rare: "20%", super_rare: "30%", epic: "45%", legendary: "60%" },
   },
   {
     name: "Field Triage",
@@ -210,7 +210,7 @@ const perks = [
     name: "Lethal Pitch",
     icons: {},
     description: "Increases damage dealt by thrown items and weapons.",
-    percentages: { common: "10%", rare: "15%", super_rare: "20%", epic: "25%", legendary: "" },
+    percentages: { common: "10%", rare: "15%", super_rare: "20%", epic: "25%", legendary: "40%" },
   },
   {
     name: "Liquid Courage",
@@ -330,7 +330,7 @@ const perks = [
     name: "Trespasser",
     icons: {},
     description: "Allows you to pick locked doors by holding the interaction button for a set duration.",
-    percentages: { common: "", rare: "4.5s", super_rare: "", epic: "", legendary: "3s" },
+    percentages: { common: "", rare: "4.5s", super_rare: "", epic: "3.5s", legendary: "3s" },
   },
   {
     name: "Unphased",
@@ -354,7 +354,7 @@ const perks = [
     name: "Wired",
     icons: {},
     description: "Each Pop you consume permanently reduces incoming Fear for the rest of the match.",
-    percentages: { common: "", rare: "10%", super_rare: "15%", epic: "", legendary: "20%" },
+    percentages: { common: "5%", rare: "10%", super_rare: "15%", epic: "", legendary: "30%" },
   },
   {
     name: "Witness State",
