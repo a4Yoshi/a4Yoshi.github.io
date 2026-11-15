@@ -102,7 +102,7 @@ const perks = [
     name: "Clotting",
     icons: {},
     description: "Increases health regeneration speed.",
-    percentages: { common: "5%", rare: "", super_rare: "18%", epic: "", legendary: "35" },
+    percentages: { common: "5%", rare: "10%", super_rare: "18%", epic: "", legendary: "35%" },
   },
   {
     name: "Contender",
@@ -126,7 +126,7 @@ const perks = [
     name: "Deaden",
     icons: {},
     description: "Makes the noise pings you generate less visible.",
-    percentages: { common: "20%", rare: "30%", super_rare: "", epic: "", legendary: "" },
+    percentages: { common: "20%", rare: "30%", super_rare: "50%", epic: "", legendary: "" },
   },
   {
     name: "Dying Breath",
@@ -162,7 +162,7 @@ const perks = [
     name: "Frantic",
     icons: {},
     description: "Adds more Police presence when you successfully complete a call.",
-    percentages: { common: "", rare: "25%", super_rare: "35%", epic: "", legendary: "" },
+    percentages: { common: "15%", rare: "25%", super_rare: "35%", epic: "50%", legendary: "" },
   },
   {
     name: "Ghost",
@@ -180,7 +180,7 @@ const perks = [
     name: "Grave Footing",
     icons: {},
     description: "Reduces the chance of tripping while exhausted or terrified.",
-    percentages: { common: "20%", rare: "35%", super_rare: "60%", epic: "", legendary: "90%" },
+    percentages: { common: "20%", rare: "35%", super_rare: "60%", epic: "75%", legendary: "90%" },
   },
   {
     name: "Guardian Shadow",
@@ -192,7 +192,7 @@ const perks = [
     name: "Hardened",
     icons: {},
     description: "Increases resistance to blunt damage.",
-    percentages: { common: "10%", rare: "", super_rare: "", epic: "30%", legendary: "" },
+    percentages: { common: "10%", rare: "15%", super_rare: "", epic: "30%", legendary: "" },
   },
   {
     name: "Iron Ankles",
@@ -240,7 +240,7 @@ const perks = [
     name: "Relentless Steel",
     icons: {},
     description: "Increases melee weapon durability.",
-    percentages: { common: "10%", rare: "", super_rare: "", epic: "30%", legendary: "40%" },
+    percentages: { common: "10%", rare: "", super_rare: "25%", epic: "30%", legendary: "40%" },
   },
   {
     name: "Repair Expert",
@@ -354,7 +354,7 @@ const perks = [
     name: "Wired",
     icons: {},
     description: "Each Pop you consume permanently reduces incoming Fear for the rest of the match.",
-    percentages: { common: "5%", rare: "10%", super_rare: "15%", epic: "", legendary: "30%" },
+    percentages: { common: "5%", rare: "10%", super_rare: "15%", epic: "20%", legendary: "30%" },
   },
   {
     name: "Witness State",
