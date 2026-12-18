@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coupon Giver</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 48px;
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #888;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        .panel {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 24px 25px;
+            border: 2px solid #2a2a4a;
+            text-align: left;
+        }
+        .panel label {
+            display: block;
+            color: #aaa;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .panel input {
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 2px solid #2a2a4a;
+            background: #0f3460;
+            color: white;
+            font-size: 14px;
+            font-family: monospace;
+            margin-bottom: 16px;
+        }
+        .panel input:focus { border-color: #e94560; outline: none; }
+        .panel input::placeholder { color: #555; }
+        .panel .btn {
+            padding: 10px 24px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .panel .btn:hover { background: #c73652; }
+        .panel .btn:disabled { opacity: 0.5; cursor: default; }
+        .panel .btn-secondary { background: #0f3460; }
+        .panel .btn-secondary:hover { background: #1a4a8a; }
+        .steam-note {
+            font-size: 13px;
+            color: #aaa;
+            background: #0f3460;
+            border-left: 3px solid #e94560;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .steam-note strong { color: #e94560; }
+        .output {
+            margin-top: 20px;
+            padding: 14px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: monospace;
+            font-size: 12px;
+            color: #ddd;
+            min-height: 100px;
+            text-align: left;
+        }
+        .footer {
+            margin-top: 25px;
+            color: #555;
+            font-size: 13px;
+        }
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        .status-dot.online { background: #2ecc71; }
+        @media (max-width: 600px) {
+            h1 { font-size: 32px; }
+            .panel { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎟️ Coupon Giver</h1>
+        <p class="subtitle">Save some Money :D</p>
+
+        <div class="panel">
+            <label for="server">Server</label>
+            <input id="server" value="bdff1.playfabapi.com" />
+
+            <label for="auth">X-Authorization</label>
+            <input id="auth" placeholder="Paste your X-Authorization token here..." />
+
+            <div class="steam-note">
+                <strong>⚠ Steam must be fully closed</strong> Risks: Devs can notice this!!! If they check on your account and this mean a ban, use it on a 2nd account or with RISK!!! on the main account.
+            </div>
+
+            <button class="btn" id="runBtn">▶ Run</button>
+            <button class="btn btn-secondary" id="clearBtn">✕ Clear</button>
+
+            <pre class="output" id="couponOutput">Idle.</pre>
+        </div>
+
+        <div class="footer">
+            <span class="status-dot online"></span> All systems operational &bull; 2026
+        </div>
+    </div>
+
+    <script>
+        function clearAll() {
+            document.getElementById('auth').value = '';
+            document.getElementById('couponOutput').textContent = 'Idle.';
+        }
+
+        async function makeApiCall(endpoint, method, body) {
+            const server = document.getElementById('server').value.trim();
+            const auth = document.getElementById('auth').value.trim();
+            const url = `https://${server}/${endpoint}`;
+            const res = await fetch(url, {
+                method: method || 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Authorization': auth
+                },
+                body: body ? JSON.stringify(body) : undefined
+            });
+            let json;
+            try { json = await res.json(); }
+            catch (e) { return { error: `Non-JSON response (HTTP ${res.status})` }; }
+            if (json.code !== 200 || json.error) {
+                return { error: json.errorMessage || json.error || `HTTP ${res.status} (code ${json.code})`, raw: json };
+            }
+            return { data: json.data, raw: json };
+        }
+
+        function formatResponse(obj) {
+            return JSON.stringify(obj, null, 2);
+        }
+
+        async function grantCoupons() {
+            const output = document.getElementById('couponOutput');
+            output.textContent = 'Starting coupon grant process...';
+
+            try {
+                output.textContent += '\nStarting purchase...';
+                const startData = await makeApiCall('Client/StartPurchase', 'POST', {
+                    StoreId: 'steam_Shop_Currency',
+                    Items: [{
+                        ItemId: 'Currency_Bundle_PileOfCoupons',
+                        Quantity: 1
+                    }]
+                });
+
+                if (startData.error) {
+                    output.textContent += `\nError in StartPurchase: ${startData.error}`;
+                    return;
+                }
+
+                const orderId = startData.data?.OrderId;
+                if (!orderId) {
+                    output.textContent += '\nStartPurchase failed. No OrderId returned.';
+                    return;
+                }
+
+                output.textContent += `\nOrder ID: ${orderId}`;
+
+                output.textContent += '\nPaying for purchase...';
+                const payData = await makeApiCall('Client/PayForPurchase', 'POST', {
+                    OrderId: orderId,
+                    Currency: 'RM',
+                    ProviderName: 'Steam'
+                });
+
+                output.textContent += '\nConfirming purchase...';
+
+                const confirmData = await makeApiCall('Client/ConfirmPurchase', 'POST', {
+                    OrderId: orderId
+                });
+
+                if (confirmData.error) {
+                    output.textContent += `\nError in ConfirmPurchase: ${confirmData.error}`;
+                } else {
+                    output.textContent += '\nCoupon process completed:\n' + formatResponse(confirmData.data);
+                }
+            } catch (error) {
+                output.textContent += `\nUnexpected error: ${error.message}`;
+            }
+        }
+
+        document.getElementById('runBtn').addEventListener('click', async function() {
+            const btn = this;
+            btn.disabled = true;
+            try { await grantCoupons(); }
+            finally { btn.disabled = false; }
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', clearAll);
+    </script>
+</body>
+</html>
