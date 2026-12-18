@@ -86,15 +86,6 @@
             line-height: 1.5;
         }
         .steam-note strong { color: #e94560; }
-        .token-status {
-            font-size: 13px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            display: inline-block;
-            margin-top: 4px;
-        }
-        .token-status.valid { color: #2ecc71; }
-        .token-status.invalid { color: #e94560; }
         .output {
             margin-top: 20px;
             padding: 14px;
@@ -138,21 +129,17 @@
             <input id="server" value="bdff1.playfabapi.com" />
 
             <label for="auth">X-Authorization</label>
-            <input id="auth" type="password" placeholder="Paste your X-Authorization token here..." />
+            <input id="auth" placeholder="Paste your X-Authorization token here..." />
 
             <label for="orderId">Order ID</label>
             <input id="orderId" placeholder="Paste your OrderId here..." />
 
             <div class="steam-note">
-                <strong>⚠ Steam must be fully closed</strong> Risks: Devs can notice this, if they check on your account and this mean a ban, use it on a 2nd account or with RISK!!! on the main account
+                <strong>⚠ Steam must be fully closed</strong> Risks: Devs can notice this, if they check on your account and this mean a ban, use it on a 2nd account or with RISK!!! on the main account.
             </div>
 
             <button class="btn" id="runBtn">▶ Run</button>
             <button class="btn btn-secondary" id="clearBtn">✕ Clear</button>
-
-            <div>
-                <span class="token-status invalid" id="authStatus">No auth set</span>
-            </div>
 
             <pre class="output" id="couponOutput">Idle.</pre>
         </div>
@@ -163,50 +150,15 @@
     </div>
 
     <script>
-        const AUTH_KEY = "cg_auth";
-
-        function saveAuth() {
-            const input = document.getElementById('auth');
-            const token = input.value.trim();
-            if (!token) return;
-            localStorage.setItem(AUTH_KEY, token);
-            input.value = '';
-            updateAuthUI();
-        }
-
         function clearAll() {
-            localStorage.removeItem(AUTH_KEY);
             document.getElementById('auth').value = '';
             document.getElementById('orderId').value = '';
             document.getElementById('couponOutput').textContent = 'Idle.';
-            updateAuthUI();
-        }
-
-        function getAuth() {
-            return localStorage.getItem(AUTH_KEY) || '';
-        }
-
-        function maskToken(token) {
-            if (!token) return '';
-            if (token.length <= 12) return token;
-            return token.substring(0, 8) + '...' + token.substring(token.length - 6);
-        }
-
-        function updateAuthUI() {
-            const token = getAuth();
-            const status = document.getElementById('authStatus');
-            if (token) {
-                status.textContent = `✅ ${maskToken(token)}`;
-                status.className = 'token-status valid';
-            } else {
-                status.textContent = '❌ No auth set';
-                status.className = 'token-status invalid';
-            }
         }
 
         async function makeApiCall(endpoint, method, body) {
             const server = document.getElementById('server').value.trim();
-            const auth = getAuth();
+            const auth = document.getElementById('auth').value.trim();
             const url = `https://${server}/${endpoint}`;
             const res = await fetch(url, {
                 method: method || 'POST',
@@ -262,12 +214,9 @@
                     Currency: 'RM',
                     ProviderName: 'Steam'
                 });
-                if (payData.error) {
-                    output.textContent += `\nError in PayForPurchase: ${payData.error}`;
-                    return;
-                }
 
                 output.textContent += '\nConfirming purchase...';
+
                 const confirmData = await makeApiCall('Client/ConfirmPurchase', 'POST', {
                     OrderId: orderId
                 });
@@ -282,28 +231,14 @@
             }
         }
 
-        document.getElementById('auth').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') saveAuth();
-        });
-
         document.getElementById('runBtn').addEventListener('click', async function() {
             const btn = this;
             btn.disabled = true;
-            try {
-                saveAuth();
-                await grantCoupons();
-            } finally {
-                btn.disabled = false;
-            }
+            try { await grantCoupons(); }
+            finally { btn.disabled = false; }
         });
 
         document.getElementById('clearBtn').addEventListener('click', clearAll);
-
-        if (getAuth()) {
-            document.getElementById('auth').placeholder = 'Token already saved ✓';
-        }
-
-        updateAuthUI();
     </script>
 </body>
 </html>
